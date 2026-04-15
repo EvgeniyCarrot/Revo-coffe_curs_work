@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Revo Coffee — бренд вьетнамского кофе премиум-класса. Откройте для себя уникальный вкус из отборных кофейных зёрен."
+    />
+    <meta name="keywords" content="Revo Coffee, вьетнамский кофе, phin coffee, кофе премиум" />
+    <meta name="author" content="Revo Coffee" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=760eb7b1-795f-4fd8-9f0e-fd770e41aa53&lang=ru_RU" type="text/javascript"></script>
+    <title>Revo Coffee — Вьетнамский кофе премиум-класса</title>
+  </head>
+  <body>
+    <header class="header" id="header">
+      <div class="header__container">
+        <a href="#" class="header__logo" aria-label="Revo Coffee — Главная">
+          <img
+            src="public/logo/CoffeLogo.svg"
+            alt="Revo Coffee Logo"
+            class="header__logo-image"
+            width="180"
+            height="60"
+          />
+        </a>
+
+        <nav class="header__nav" id="header-nav" aria-label="Основная навигация">
+          <ul class="header__nav-list">
+            <li class="header__nav-item">
+              <a href="#hero" class="header__nav-link header__nav-link--active">ГЛАВНАЯ</a>
+            </li>
+            <li class="header__nav-item">
+              <a href="#catalog" class="header__nav-link">КОФЕ</a>
+            </li>
+            <li class="header__nav-item">
+              <a href="#features" class="header__nav-link">ОСОБЕННОСТИ</a>
+            </li>
+            <li class="header__nav-item">
+              <a href="#combo" class="header__nav-link">КОМБО</a>
+            </li>
+            <li class="header__nav-item">
+              <a href="#giftset" class="header__nav-link">ПОДАРКИ</a>
+            </li>
+            <li class="header__nav-item">
+              <a href="#contacts" class="header__nav-link">КОНТАКТЫ</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header__actions">
+          <button
+            class="header__cart-button"
+            id="cart-button"
+            aria-label="Корзина"
+            type="button"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6zM3 6h18M16 10a4 4 0 01-8 0"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="header__cart-count" id="cart-count">0</span>
+          </button>
+
+          <button
+            class="header__burger"
+            id="burger-button"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            type="button"
+          >
+            <span class="header__burger-line"></span>
+            <span class="header__burger-line"></span>
+            <span class="header__burger-line"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <section class="hero" id="hero">
+      <div class="hero__overlay"></div>
+      <div class="hero__container">
+        <p class="hero__subtitle">Ваш персональный кофе</p>
+        <h1 class="hero__title">
+          COFFEE<br />
+          <span class="hero__title-accent">СОЗДАЙ СВОЮ ОСНОВУ</span>
+        </h1>
+        <p class="hero__description">
+          Насладитесь подлинным вкусом вьетнамского кофе, отобранного из самых плодородных
+          высокогорных плантаций.
+        </p>
+        <div class="hero__actions">
+          <a href="#catalog" class="hero__button hero__button--primary">ОТКРЫТЬ КАТАЛОГ</a>
+        </div>
+      </div>
+    </section>
+    <section class="catalog" id="catalog">
+      <div class="catalog__container">
+        <div class="catalog__header">
+          <p class="catalog__label">Продукция</p>
+          <h2 class="catalog__title">Выберите свой кофе</h2>
+          <p class="catalog__subtitle">
+            Откройте для себя коллекцию уникального кофе от Revo — каждая упаковка хранит свою
+            историю вкуса.
+          </p>
+        </div>
+
+        <div class="catalog__grid" id="catalog-grid">
+          <article class="product-card">
+            <div class="product-card__badge">Хит</div>
+            <div class="product-card__image-wrapper">
+              <img
+                src="public/cards-images/coffee-card-four.png"
+                alt="REVO Morning — утренний кофе"
+                class="product-card__image"
+                width="280"
+                height="280"
+                loading="lazy"
+              />
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">REVO Morning</h3>
+              <p class="product-card__flavor">Горчинка со сладким послевкусием, цветочный аромат</p>
+              <p class="product-card__weight">250г · Молотый</p>
+              <div class="product-card__footer">
+                <span class="product-card__price">600₽</span>
+                <div class="product-card__actions">
+                  <button class="product-card__button product-card__button--buy" type="button">
+                    КУПИТЬ
+                  </button>
+                  <button class="product-card__button product-card__button--detail" type="button">
+                    ДЕТАЛИ
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__image-wrapper">
+              <img
+                src="public/cards-images/coffee-card-three.png"
+                alt="REVO Origin — кофе оригинальной обжарки"
+                class="product-card__image"
+                width="280"
+                height="280"
+                loading="lazy"
+              />
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">REVO Origin</h3>
+              <p class="product-card__flavor">Насыщенный вкус, аромат тёмного шоколада</p>
+              <p class="product-card__weight">250г · Зерновой</p>
+              <div class="product-card__footer">
+                <span class="product-card__price">750₽</span>
+                <div class="product-card__actions">
+                  <button class="product-card__button product-card__button--buy" type="button">
+                    КУПИТЬ
+                  </button>
+                  <button class="product-card__button product-card__button--detail" type="button">
+                    ДЕТАЛИ
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__image-wrapper">
+              <img
+                src="public/cards-images/coffee-card-two.png"
+                alt="REVO Natural — крепкий кофе"
+                class="product-card__image"
+                width="280"
+                height="280"
+                loading="lazy"
+              />
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">REVO Natural</h3>
+              <p class="product-card__flavor">Ультра-крепкий, древесно-карамельный аромат</p>
+              <p class="product-card__weight">250г · Молотый</p>
+              <div class="product-card__footer">
+                <span class="product-card__price">380₽</span>
+                <div class="product-card__actions">
+                  <button class="product-card__button product-card__button--buy" type="button">
+                    КУПИТЬ
+                  </button>
+                  <button class="product-card__button product-card__button--detail" type="button">
+                    ДЕТАЛИ
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__badge product-card__badge--new">Новинка</div>
+            <div class="product-card__image-wrapper">
+              <img
+                src="public/cards-images/coffee-card-one.png"
+                alt="REVO Honey — лёгкий кофе"
+                class="product-card__image"
+                width="280"
+                height="280"
+                loading="lazy"
+              />
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__name">REVO Honey</h3>
+              <p class="product-card__flavor">Лёгкий вкус, фруктовый аромат</p>
+              <p class="product-card__weight">250г · 100% Арабика</p>
+              <div class="product-card__footer">
+                <span class="product-card__price">450₽</span>
+                <div class="product-card__actions">
+                  <button class="product-card__button product-card__button--buy" type="button">
+                    КУПИТЬ
+                  </button>
+                  <button class="product-card__button product-card__button--detail" type="button">
+                    ДЕТАЛИ
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="features" id="features">
+      <div class="features__container">
+        <div class="features__header">
+          <p class="features__label">Почему выбирают нас</p>
+          <h2 class="features__title">Наши преимущества</h2>
+        </div>
+
+        <div class="features__grid">
+          <article class="feature-card">
+            <div class="feature-card__icon-wrapper">
+              <img
+                src="public/advantage-block/from-what-country.png"
+                alt=""
+                class="feature-card__icon"
+                width="48"
+                height="48"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 class="feature-card__title">Происхождение</h3>
+            <p class="feature-card__text">
+              100% зёрна Робуста и Арабика с высокогорных плантаций Дак Лак и Лам Донг —
+              самых плодородных земель Вьетнама.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon-wrapper">
+              <img
+                src="public/advantage-block/quality-icon.png"
+                alt=""
+                class="feature-card__icon"
+                width="48"
+                height="48"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 class="feature-card__title">Качество</h3>
+            <p class="feature-card__text">
+              Замкнутый цикл обжарки и помола с жёстким контролем качества
+              по международному стандарту ISO 22000.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon-wrapper">
+              <img
+                src="public/advantage-block/types-of-grains.png"
+                alt=""
+                class="feature-card__icon"
+                width="48"
+                height="48"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 class="feature-card__title">Виды зёрен</h3>
+            <p class="feature-card__text">
+              От насыщенной Робусты до мягкой Арабики и ароматной Кули —
+              подберите кофе под любой вкус.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon-wrapper">
+              <img
+                src="public/advantage-block/cup-and-coffee.png"
+                alt=""
+                class="feature-card__icon"
+                width="48"
+                height="48"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 class="feature-card__title">Способ заваривания</h3>
+            <p class="feature-card__text">
+              Традиционный вьетнамский фин в сочетании с современными технологиями —
+              идеальный вкус в каждой капле.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="combo" id="combo">
+      <div class="combo__container">
+        <div class="combo__header">
+          <p class="combo__label">Специальные предложения</p>
+          <h2 class="combo__title">Комбо-наборы</h2>
+        </div>
+
+        <div class="combo__grid">
+          <article class="combo-card">
+            <div class="combo-card__image-wrapper">
+              <img
+                src="public/cards-images/Everyday-combo.png"
+                alt="Комбо Revo Насыщенный"
+                class="combo-card__image"
+                width="400"
+                height="300"
+                loading="lazy"
+              />
+            </div>
+            <div class="combo-card__body">
+              <h3 class="combo-card__name">Комбо «Насыщенный»</h3>
+              <p class="combo-card__description">
+                2 упаковки REVO Everyday + 1 алюминиевый фин премиум-класса + 1 керамическая
+                чашка Revo. Идеальный набор для ценителей крепкого кофе.
+              </p>
+              <div class="combo-card__pricing">
+                <span class="combo-card__price-old">1000.00₽</span>
+                <span class="combo-card__price">750₽</span>
+              </div>
+              <button class="combo-card__button" type="button">ЗАКАЗАТЬ КОМБО</button>
+            </div>
+          </article>
+
+          <article class="combo-card">
+            <div class="combo-card__image-wrapper">
+              <img
+                src="public/cards-images/Java-combo.png"
+                alt="Комбо Гурман"
+                class="combo-card__image"
+                width="400"
+                height="300"
+                loading="lazy"
+              />
+            </div>
+            <div class="combo-card__body">
+              <h3 class="combo-card__name">Комбо «Гурман»</h3>
+              <p class="combo-card__description">
+                1 упаковка эксклюзивного набора кофе Ява + 1 фин из нержавеющей стали
+                + 2 керамические чашки. Идеальное утро с Revo.
+              </p>
+              <div class="combo-card__pricing">
+                <span class="combo-card__price-old">22000.00₽</span>
+                <span class="combo-card__price">1700₽</span>
+              </div>
+              <button class="combo-card__button" type="button">ЗАКАЗАТЬ КОМБО</button>
+            </div>
+          </article>
+
+          <article class="combo-card">
+            <div class="combo-card__image-wrapper">
+              <img
+                src="public/cards-images/Natural-combo.png"
+                alt="Комбо Бодрое утро"
+                class="combo-card__image"
+                width="400"
+                height="300"
+                loading="lazy"
+              />
+            </div>
+            <div class="combo-card__body">
+              <h3 class="combo-card__name">Комбо Бодрое утро</h3>
+              <p class="combo-card__description">
+                1 упаковка REVO Natural + 1 фин медный ручной работы + 2 чашки. 
+                Уют и наслаждение для двоих на каждый день.
+              </p>
+              <div class="combo-card__pricing">
+                <span class="combo-card__price-old">1000.00₽</span>
+                <span class="combo-card__price">680₽</span>
+              </div>
+              <button class="combo-card__button" type="button">ЗАКАЗАТЬ КОМБО</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="giftset" id="giftset">
+      <div class="giftset__container">
+        <div class="giftset__content">
+          <p class="giftset__label">Идеальный подарок</p>
+          <h2 class="giftset__title">Подарочный набор Premium</h2>
+          <p class="giftset__description">
+            Роскошный подарочный набор для особых случаев. Деревянная шкатулка ручной работы
+            с 4 видами отборного кофе, фином для заваривания и керамической чашкой — всё
+            в изысканном дизайне.
+          </p>
+          <div class="giftset__pricing">
+            <span class="giftset__price">2500.00₽</span>
+          </div>
+          <button class="giftset__button" type="button">УЗНАТЬ БОЛЬШЕ</button>
+        </div>
+        <div class="giftset__image-wrapper">
+          <img
+            src="public/cards-images/Best-of-all.png"
+            alt="Revo Coffee Подарочный набор Premium"
+            class="giftset__image"
+            width="560"
+            height="420"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+    <section class="coffee-day" id="coffee-day">
+      <div class="coffee-day__container">
+        <div class="coffee-day__header">
+          <p class="coffee-day__label">Открывайте новое каждый день</p>
+          <h2 class="coffee-day__title">Кофе дня</h2>
+          <p class="coffee-day__subtitle">
+            Интересные факты о кофейных напитках со всего мира!
+          </p>
+        </div>
+        <div class="carousel" id="coffee-day-carousel">
+          <button class="carousel__btn carousel__btn--prev" id="carousel-prev" aria-label="Предыдущий слайд" disabled></button>
+          <div class="carousel__viewport">
+            <div class="carousel__track" id="coffee-day-content">
+              <div class="coffee-day__loader" id="coffee-day-loader">
+                <div class="coffee-day__spinner"></div>
+                <p class="coffee-day__loader-text">Загрузка данных...</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--next" id="carousel-next" aria-label="Следующий слайд" disabled></button>
+        </div>
+      </div>
+    </section>
+    <section class="contacts" id="contacts">
+      <div class="contacts__container">
+        <div class="contacts__content">
+          <div class="contacts__item">
+            <p class="contacts__label">Выберите магазин</p>
+          </div>
+          <hr class="contacts__divider">
+          <div class="contacts__details" id="location-details">
+            <div class="contacts__item">
+              <p class="contacts__value" id="contact-address">Ленинградский проспект, д. 62</p>
+              <p class="contacts__label" id="contact-status">✅ В НАЛИЧИИ</p>
+            </div>
+
+            <div class="contacts__item">
+              <p class="contacts__label">Метро</p>
+              <p class="contacts__value" id="contact-metro">Аэропорт</p>
+            </div>
+            
+            <div class="contacts__item">
+              <p class="contacts__label">Режим работы</p>
+              <p class="contacts__value" id="contact-hours">Ежедневно, 08:00 – 22:00</p>
+            </div>
+            
+            <div class="contacts__item">
+              <p class="contacts__label">Телефон</p>
+              <a href="tel:+74951111111" class="contacts__value" id="contact-phone">+7(789)908-22-67</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contacts__map" id="yandex-map"></div>
+      </div>
+    </section>
+    <footer class="footer" id="footer">
+      <div class="footer__container">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <img
+              src="images/logo-white.png"
+              alt="Revo Coffee"
+              class="footer__logo"
+              width="140"
+              height="46"
+            />
+            <p class="footer__brand-text">
+              Бренд вьетнамского кофе премиум-класса — подлинный вкус с плодородных
+              красных земель базальта.
+            </p>
+          </div>
+          <div class="footer__links">
+            <h4 class="footer__heading">Продукция</h4>
+            <ul class="footer__list">
+              <li class="footer__list-item">
+                <a href="#catalog" class="footer__link">REVO Morning</a>
+              </li>
+              <li class="footer__list-item">
+                <a href="#catalog" class="footer__link">REVO Origin</a>
+              </li>
+              <li class="footer__list-item">
+                <a href="#combo" class="footer__link">Комбо-наборы</a>
+              </li>
+              <li class="footer__list-item">
+                <a href="#giftset" class="footer__link">Подарочный набор</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer__links">
+            <h4 class="footer__heading">Поддержка</h4>
+            <ul class="footer__list">
+              <li class="footer__list-item">
+                <a href="#" class="footer__link">Как заказать</a>
+              </li>
+              <li class="footer__list-item">
+                <a href="#" class="footer__link">Возврат и обмен</a>
+              </li>
+              <li class="footer__list-item">
+                <a href="#" class="footer__link">Частые вопросы</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer__contact">
+            <h4 class="footer__heading">Контакты</h4>
+            <address class="footer__address">
+              <p class="footer__contact-item">
+                <span class="footer__contact-icon" aria-hidden="true">📍</span>
+                123 ул. Хамовнический вал, д. 2, г. Москва
+              </p>
+              <p class="footer__contact-item">
+                <span class="footer__contact-icon" aria-hidden="true">📞</span>
+                <a href="tel:+84123456789" class="footer__link">+7(928)789-35-36</a>
+              </p>
+              <p class="footer__contact-item">
+                <span class="footer__contact-icon" aria-hidden="true">✉️</span>
+                <a href="mailto:hello@revocoffee.vn" class="footer__link">sup.revo@yandex.ru</a>
+              </p>
+            </address>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p class="footer__copyright">© Revo Coffee — 2026. Все права защищены.</p>
+        </div>
+      </div>
+    </footer>
+    <div class="modal cart-modal" id="cart-modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal__overlay" id="cart-modal-overlay"></div>
+      <div class="modal__content cart-modal__content">
+        <div class="cart-modal__header">
+          <h3 class="cart-modal__title">Корзина</h3>
+          <button class="modal__close cart-modal__close" id="cart-modal-close" type="button" aria-label="Закрыть корзину"></button>
+        </div>
+        <div class="cart-modal__body" id="cart-items-list">
+        </div>
+        <div class="cart-modal__footer" id="cart-modal-footer">
+          <div class="cart-modal__total" id="cart-total">
+            <span class="cart-modal__total-label">Итого:</span>
+            <span class="cart-modal__total-value" id="cart-total-value">0₽</span>
+          </div>
+          <button class="cart-modal__clear" id="cart-clear-button" type="button">
+            Очистить корзину
+          </button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
