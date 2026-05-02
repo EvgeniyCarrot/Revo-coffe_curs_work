@@ -9,7 +9,7 @@
     />
     <meta name="keywords" content="Revo Coffee, вьетнамский кофе, phin coffee, кофе премиум" />
     <meta name="author" content="Revo Coffee" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="public/favicon/free-icon-kitty-763746.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -415,7 +415,7 @@
             в изысканном дизайне.
           </p>
           <div class="giftset__pricing">
-            <span class="giftset__price">2500.00₽</span>
+            <span class="giftset__price">2500₽</span>
           </div>
           <button class="giftset__button" type="button">УЗНАТЬ БОЛЬШЕ</button>
         </div>
@@ -574,6 +574,36 @@
           <button class="cart-modal__clear" id="cart-clear-button" type="button">
             Очистить корзину
           </button>
+        </div>
+      </div>
+    </div>
+    <div class="qv-modal" id="quick-view-modal" aria-hidden="true">
+      <div class="qv-modal__overlay" data-close></div>
+      <div class="qv-modal__content">
+        <button class="qv-modal__close" type="button" data-close aria-label="Закрыть">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="qv-modal__body">
+          <div class="qv-modal__image-wrapper">
+            <img src="" alt="" class="qv-modal__image" id="qv-image">
+          </div>
+          <div class="qv-modal__info">
+            <h3 class="qv-modal__title" id="qv-title"></h3>
+            <p class="qv-modal__description" id="qv-description"></p>
+            <ul class="qv-modal__specs">
+              <li class="qv-modal__spec-item"><strong>Происхождение:</strong> <span id="qv-origin"></span></li>
+              <li class="qv-modal__spec-item"><strong>Вес:</strong> <span id="qv-weight"></span></li>
+              <li class="qv-modal__spec-item"><strong>Приготовление:</strong> <span id="qv-prep"></span></li>
+              <li class="qv-modal__spec-item"><strong>Хранение:</strong> <span id="qv-storage"></span></li>
+            </ul>
+            <div class="qv-modal__price-wrapper">
+              <span class="qv-modal__price" id="qv-price"></span>
+            </div>
+            <button class="qv-modal__button" id="qv-add-to-cart" type="button">ДОБАВИТЬ В КОРЗИНУ</button>
+          </div>
         </div>
       </div>
     </div>

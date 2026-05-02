@@ -1,8 +1,8 @@
-import fallbackData from '../../data/products.json';
+import coffeesData from '../../data/products.json';
+
 class CoffeeAPI {
-  static API_URL = 'https://api.sampleapis.com/coffee/hot';
-  static REQUEST_TIMEOUT = 5000;
   static DISPLAY_COUNT = 6;
+
   constructor(containerId) {
     this.container = document.getElementById(containerId);
     this.isLoading = false;
@@ -12,51 +12,16 @@ class CoffeeAPI {
     this.isLoading = true;
 
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), CoffeeAPI.REQUEST_TIMEOUT);
-
-      const response = await fetch(CoffeeAPI.API_URL, {
-        signal: controller.signal,
-      });
-
-      clearTimeout(timeoutId);
-
-      if (!response.ok) {
-        throw new Error(`HTTP Error: ${response.status} ${response.statusText}`);
-      }
-
-      const data = await response.json();
-      this.coffees = this._normalizeAPIData(data);
-      console.log('[CoffeeAPI] Данные успешно загружены из внешнего API');
+      await new Promise(resolve => setTimeout(resolve, 300));
+      this.coffees = coffeesData.slice(0, CoffeeAPI.DISPLAY_COUNT);
+      console.log('[CoffeeAPI] Данные успешно загружены из локального JSON');
+      return this.coffees;
     } catch (error) {
-      console.warn(`[CoffeeAPI] Ошибка загрузки из API: ${error.message}`);
-      console.log('[CoffeeAPI] Загрузка fallback данных из локального JSON...');
-      this.coffees = this._loadFallbackData();
+      console.error(`[CoffeeAPI] Ошибка обработки данных: ${error.message}`);
+      throw error;
     } finally {
       this.isLoading = false;
     }
-
-    return this.coffees;
-  }
-
-  _normalizeAPIData(rawData) {
-    if (!Array.isArray(rawData)) {
-      console.warn('[CoffeeAPI] Получены некорректные данные, используем fallback');
-      return this._loadFallbackData();
-    }
-
-    return rawData.slice(0, CoffeeAPI.DISPLAY_COUNT).map((item) => ({
-      id: item.id || Math.random(),
-      title: item.title || 'Unknown Coffee',
-      description: item.description || 'Описание отсутствует',
-      ingredients: item.ingredients || [],
-      image: item.image || null,
-    }));
-  }
-
-  _loadFallbackData() {
-    console.log('[CoffeeAPI] Используются локальные моковые данные');
-    return fallbackData.slice(0, CoffeeAPI.DISPLAY_COUNT);
   }
 
   async init() {
@@ -136,7 +101,7 @@ class CoffeeAPI {
       <div class="coffee-day__error">
         <p class="coffee-day__error-icon">☕</p>
         <p class="coffee-day__error-text">
-          Не удалось загрузить данные. Проверьте подключение к интернету.
+          Произошла ошибка при загрузке ассортимента.
         </p>
         <button class="coffee-day__error-button" id="retry-button" type="button">
           Попробовать снова

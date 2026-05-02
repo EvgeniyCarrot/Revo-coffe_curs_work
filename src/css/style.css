@@ -1544,11 +1544,12 @@ h6 {
   .combo__grid {
     display: flex;
     overflow-x: auto;
+    align-items: stretch;
     scroll-snap-type: x mandatory;
     gap: var(--spacing-md);
     margin: 0 calc(-1 * var(--container-padding));
     padding: 0 var(--container-padding) var(--spacing-md);
-    scroll-padding: var(--container-padding);
+    scroll-padding-left: var(--container-padding);
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -1558,8 +1559,13 @@ h6 {
   }
 
   .combo-card {
-    flex: 0 0 85%;
-    scroll-snap-align: center;
+    flex: 0 0 280px;
+    height: auto;
+    scroll-snap-align: start; 
+  }
+
+  .combo-card__image-wrapper {
+    height: 200px;
   }
 
   .giftset {
@@ -1680,4 +1686,167 @@ a.contacts__value:hover {
 
 .body--locked {
   overflow: hidden;
+}
+
+.qv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+.qv-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.qv-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.qv-modal__content {
+  position: relative;
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: 1001;
+  transform: scale(0.95);
+  transition: transform var(--transition-base);
+  padding: var(--spacing-2xl);
+}
+
+.qv-modal.is-open .qv-modal__content {
+  transform: scale(1);
+}
+
+.qv-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333333;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.qv-modal__close svg {
+  width: 28px;
+  height: 28px;
+  transition: transform var(--transition-base);
+}
+
+.qv-modal__close:hover {
+  color: var(--color-accent, #c7a17a);
+}
+
+.qv-modal__close:hover svg {
+  transform: rotate(90deg);
+}
+
+.qv-modal__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+}
+
+.qv-modal__image-wrapper {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-accent-light);
+}
+
+.qv-modal__image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.qv-modal__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.qv-modal__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  color: var(--color-dark);
+  margin-bottom: var(--spacing-sm);
+}
+
+.qv-modal__description {
+  font-size: var(--fs-body);
+  color: var(--color-text-muted);
+  line-height: var(--lh-relaxed);
+  margin-bottom: var(--spacing-lg);
+}
+
+.qv-modal__specs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--spacing-xl) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.qv-modal__spec-item {
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.qv-modal__spec-item strong {
+  color: var(--color-dark);
+}
+
+.qv-modal__price {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent);
+  margin-bottom: var(--spacing-lg);
+  display: inline-block;
+}
+
+.qv-modal__button {
+  width: 100%;
+  padding: 14px 28px;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: var(--fw-bold);
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+  margin-top: auto;
+}
+
+.qv-modal__button:hover {
+  background-color: var(--color-accent-hover);
+}
+
+@media (max-width: 768px) {
+  .qv-modal__body { grid-template-columns: 1fr; }
+  .qv-modal__content { padding: var(--spacing-xl) var(--spacing-lg); }
 }

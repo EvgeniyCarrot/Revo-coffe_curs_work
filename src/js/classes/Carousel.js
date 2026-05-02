@@ -13,6 +13,9 @@ export default class Carousel {
   _init() {
     if (!this.track || !this.prevBtn || !this.nextBtn) return;
 
+    this.prevBtn.innerHTML = '&#8592;';
+    this.nextBtn.innerHTML = '&#8594;';
+
     this.updateConfig();
     window.addEventListener('resize', () => {
       this.updateConfig();
